@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Te amo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #000;
+}
+
+/* CONTENEDOR */
+.slideshow {
+    position: fixed;
+    inset: 0;
+}
+
+/* FONDO DIFUMINADO (SUAVE) */
+.bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(30px) brightness(0.7);
+    transform: scale(1.2);
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    z-index: 1;
+}
+
+/* IMAGEN PRINCIPAL */
+.slide {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1.5s ease, transform 5s ease;
+    z-index: 2;
+}
+
+.active {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* TEXTO */
+.texto {
+    position: absolute;
+    top: 40px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 3rem;
+    text-shadow: 0 0 14px rgba(0,0,0,0.9);
+    z-index: 5;
+    padding: 0 20px;
+}
+
+/* CORAZÓN LATIENDO */
+.corazon {
+    display: inline-block;
+    animation: latido 1.2s infinite ease-in-out;
+}
+
+@keyframes latido {
+    0%   { transform: scale(1); }
+    20%  { transform: scale(1.2); }
+    40%  { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+    .texto { font-size: 2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="slideshow">
+    <!-- DOBLE CAPA PARA NO QUEDAR EN NEGRO -->
+    <div class="bg" id="bg1"></div>
+    <div class="bg" id="bg2"></div>
+
+    <div class="slide" id="slide1"></div>
+    <div class="slide" id="slide2"></div>
+</div>
+
+<div class="texto">
+    Te amo con todo mi corazón, para siempre <span class="corazon">❤️</span>
+</div>
+
+<script>
+const fotos = [
+    "foto1.jpg",
+    "foto2.jpg",
+    "foto3.jpg",
+    "foto4.jpg",
+    "foto5.jpg",
+    "foto6.jpg"
+];
+
+let index = 0;
+let visible = 1;
+
+const bg1 = document.getElementById("bg1");
+const bg2 = document.getElementById("bg2");
+const s1 = document.getElementById("slide1");
+const s2 = document.getElementById("slide2");
+
+/* CARGA INICIAL (NUNCA NEGRO) */
+bg1.style.backgroundImage = `url('${fotos[0]}')`;
+s1.style.backgroundImage = `url('${fotos[0]}')`;
+bg1.classList.add("active");
+s1.classList.add("active");
+
+index = 1;
+
+setInterval(() => {
+    const bgActual = visible === 1 ? bg1 : bg2;
+    const bgNuevo  = visible === 1 ? bg2 : bg1;
+    const sActual  = visible === 1 ? s1 : s2;
+    const sNuevo   = visible === 1 ? s2 : s1;
+
+    bgNuevo.style.backgroundImage = `url('${fotos[index]}')`;
+    sNuevo.style.backgroundImage  = `url('${fotos[index]}')`;
+
+    bgNuevo.classList.add("active");
+    sNuevo.classList.add("active");
+
+    bgActual.classList.remove("active");
+    sActual.classList.remove("active");
+
+    visible = visible === 1 ? 2 : 1;
+    index = (index + 1) % fotos.length;
+}, 5000);
+</script>
+
+</body>
+</html>
